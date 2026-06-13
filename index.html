@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Degree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ember:#C75B39;--ink:#16130F;--paper:#F6F1E8;--slate:#7A6A57}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 70% at 50% -10%, #FFFDF7 0%, var(--paper) 55%);min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+  .stage{width:100%;max-width:540px}
+  .sun{width:50px;height:50px;border-radius:13px;background:var(--ink);position:relative;overflow:hidden;margin:0 auto 20px}
+  .sun::before{content:"";position:absolute;left:50%;top:54%;width:22px;height:22px;border-radius:50%;background:var(--ember);transform:translate(-50%,-8%)}
+  .sun::after{content:"";position:absolute;left:8px;right:8px;top:58%;height:2px;background:var(--paper);opacity:.9}
+  .kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);text-align:center;margin-bottom:12px}
+  h1{font-family:'Fraunces',serif;font-weight:500;font-size:30px;text-align:center;line-height:1.22;margin-bottom:18px}
+  .lead{color:var(--slate);text-align:center;line-height:1.6;font-size:15px;margin-bottom:28px}
+  .center{text-align:center}
+  .btn{background:var(--ember);color:#fff;border:none;border-radius:999px;padding:14px 30px;font-family:'Inter',sans-serif;font-weight:500;font-size:15px;cursor:pointer;transition:transform .08s}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(22,19,15,.25)}
+  .btn.small{padding:11px 20px;font-size:14px}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);text-align:center;margin-bottom:18px}
+  .face{width:84px;height:84px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px;filter:grayscale(.15) sepia(.12);border:3px solid #fff;box-shadow:0 4px 14px rgba(22,19,15,.12)}
+  .person{text-align:center;margin-bottom:18px}
+  .person .pn{font-family:'Fraunces',serif;font-size:17px}
+  .person .pl{font-size:12px;color:var(--slate)}
+  .story{font-family:'Fraunces',serif;font-weight:400;font-size:20px;line-height:1.62;margin-bottom:22px}
+  .story .nm{color:var(--ember)}
+  .listen{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid rgba(22,19,15,.2);border-radius:999px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);cursor:pointer;margin-bottom:24px}
+  .listen.on{border-color:var(--ember);color:var(--ember)}
+  .q{font-family:'Fraunces',serif;font-size:25px;line-height:1.4;text-align:center;margin:8px 0 22px}
+  textarea,input.name{width:100%;border:1px solid rgba(22,19,15,.18);border-radius:14px;padding:14px 16px;font-family:'Fraunces',serif;font-size:17px;color:var(--ink);background:rgba(255,255,255,.5);line-height:1.5}
+  textarea{resize:vertical;min-height:96px}
+  textarea:focus,input.name:focus{outline:none;border-color:var(--ember)}
+  textarea::placeholder,input.name::placeholder{color:#b7ab97;font-style:italic}
+  .carry-intro{font-size:13px;letter-spacing:.06em;color:var(--slate);text-align:center;margin-bottom:14px;text-transform:uppercase}
+  .carry{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:27px;line-height:1.42;text-align:center;margin-bottom:30px}
+  .gallery{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
+  .glight{width:30px;height:30px;border-radius:8px;background:var(--ink);position:relative;overflow:hidden;opacity:.92}
+  .glight::before{content:"";position:absolute;left:50%;top:56%;width:13px;height:13px;border-radius:50%;background:var(--ember);transform:translate(-50%,-8%)}
+  .glight::after{content:"";position:absolute;left:5px;right:5px;top:60%;height:1.4px;background:var(--paper)}
+  .gcount{font-size:13px;color:var(--slate);text-align:center;font-style:italic}
+  .note{font-size:12px;color:#9d9484;text-align:center;margin-top:22px;line-height:1.55}
+  .card{background:rgba(255,255,255,.45);border:1px solid rgba(22,19,15,.08);border-radius:20px;padding:30px 26px}
+  .hidden{display:none}
+  .deepcard{background:var(--ink);color:var(--paper);border-radius:20px;padding:28px 24px;text-align:center}
+  .deepcard h2{font-family:'Fraunces',serif;font-weight:500;font-size:23px;margin-bottom:12px}
+  .deepcard p{color:#cfc6b6;line-height:1.6;font-size:15px;margin-bottom:20px}
+  .deepcard .btn.ghost{color:var(--paper);border-color:rgba(246,241,232,.4)}
+  .linkbox{display:flex;gap:8px;margin-top:6px}
+  .linkbox input{flex:1;border:1px solid rgba(246,241,232,.3);background:rgba(246,241,232,.08);color:var(--paper);border-radius:10px;padding:11px 12px;font-size:13px;font-family:'Inter',sans-serif}
+  .reaction{text-align:left;border:1px solid rgba(22,19,15,.1);border-radius:16px;padding:16px 18px;margin-bottom:12px;background:rgba(255,255,255,.5)}
+  .reaction.theirs{border-color:rgba(199,91,57,.35);background:rgba(199,91,57,.06)}
+  .reaction .who{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:7px}
+  .reaction.theirs .who{color:var(--ember)}
+  .reaction .txt{font-family:'Fraunces',serif;font-size:18px;line-height:1.5}
+  #cmpFraming.revealed{font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--ink);line-height:1.5}
+  .actionbox{background:var(--ink);color:var(--paper);border-radius:16px;padding:18px 20px;margin-top:8px;text-align:center}
+  .actionbox .al{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ember);margin-bottom:7px}
+  .actionbox .at{font-family:'Fraunces',serif;font-size:17px;line-height:1.45}
+  .fade{animation:f .5s ease}
+  @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <section id="intro">
+    <div class="sun"></div>
+    <div class="kicker" id="introKicker">Today</div>
+    <h1 id="introTitle">Someone you haven't<br>met yet.</h1>
+    <p class="lead" id="introLead">One small true story. One quiet question. Three minutes, and one thing to carry into your day.</p>
+    <div class="center"><button class="btn" id="begin">Sit with it</button></div>
+    <p class="note">Faces are anonymous portraits. Your reflections stay on this device only.</p>
+  </section>
+
+  <section id="story" class="hidden">
+    <div class="card">
+      <div class="label" id="storyLabel">Today's light</div>
+      <div class="person"><img class="face" id="face" alt="" src=""><div class="pn" id="pname"></div><div class="pl" id="ploc"></div></div>
+      <div class="story" id="storyText"></div>
+      <div class="center"><button class="listen" id="listenBtn"><span>🔊</span><span id="listenLabel">Listen</span></button></div>
+      <div class="center"><button class="btn" id="toQ">Continue</button></div>
+    </div>
+  </section>
+
+  <section id="question" class="hidden">
+    <div class="card">
+      <div class="q" id="qText"></div>
+      <textarea id="answer" placeholder="In your own words — if you want to."></textarea>
+      <div class="row" style="margin-top:18px"><button class="btn" id="toCarry">Continue</button><button class="btn ghost small" id="skipQ">Not today</button></div>
+    </div>
+  </section>
+
+  <section id="carry" class="hidden">
+    <div class="carry-intro">Take this with you</div>
+    <div class="carry" id="carryText"></div>
+    <div class="center"><button class="btn" id="closeBtn">That's today</button></div>
+  </section>
+
+  <section id="deepen" class="hidden">
+    <div class="deepcard">
+      <h2>This one's worth sitting with someone.</h2>
+      <p id="deepText"></p>
+      <div id="inviteStart"><div class="row"><button class="btn" id="inviteBtn" style="background:var(--ember)">Invite one person</button><button class="btn ghost" id="laterBtn">Maybe later</button></div></div>
+      <div id="inviteForm" class="hidden">
+        <input class="name" id="myName" placeholder="Your first name" style="margin-bottom:10px">
+        <div class="linkbox"><input id="inviteLink" readonly><button class="btn small" id="copyLink">Copy</button></div>
+        <p style="font-size:13px;color:#cfc6b6;margin-top:12px">Send this to one person. They'll see this same story — with your name and your reflection — and answer the same question. Then you'll see where you both landed.</p>
+        <div class="row" style="margin-top:6px"><button class="btn ghost" id="inviteDone">Done</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="hidden">
+    <div class="card">
+      <div class="label">Where you both landed</div>
+      <p id="cmpFraming" style="text-align:center;color:var(--slate);font-size:14px;line-height:1.55;margin-bottom:20px">Two people stood in the same story. Notice where you saw it the same — and where you didn't.</p>
+      <div class="reaction" id="cmpMine"><div class="who" id="cmpMineWho">You</div><div class="txt" id="cmpMineTxt"></div></div>
+      <div class="reaction theirs" id="cmpTheirs"><div class="who" id="cmpTheirsWho">Them</div><div class="txt" id="cmpTheirsTxt"></div></div>
+      <div class="actionbox" id="cmpAction"><div class="al">One small thing, together</div><div class="at" id="cmpActionTxt"></div></div>
+      <div id="cmpReplyArea" class="hidden" style="margin-top:18px">
+        <p style="text-align:center;font-size:13px;color:var(--slate);margin-bottom:8px">Send your reaction back so they can see it too:</p>
+        <input class="name" id="replyName" placeholder="Your first name" style="margin-bottom:10px">
+        <div class="linkbox" style="background:none"><input id="replyLink" readonly style="background:rgba(22,19,15,.05);border-color:rgba(22,19,15,.18);color:var(--ink)"><button class="btn small" id="copyReply">Copy</button></div>
+      </div>
+      <div class="center" style="margin-top:22px"><button class="btn ghost" id="cmpDone">Done</button></div>
+    </div>
+  </section>
+
+  <section id="close" class="hidden">
+    <div class="sun"></div>
+    <div class="kicker">That's today</div>
+    <h1 id="closeTitle">Carry it with you.</h1>
+    <div class="gallery" id="gallery"></div>
+    <div class="gcount" id="gcount"></div>
+    <div id="subWrap" class="hidden" style="margin-top:24px">
+      <p style="font-size:13px;color:var(--slate);text-align:center;margin-bottom:8px">Want today's light each morning?</p>
+      <div class="linkbox" style="background:none;max-width:360px;margin:0 auto"><input id="subEmail" placeholder="you@email.com" style="background:rgba(22,19,15,.05);border-color:rgba(22,19,15,.18);color:var(--ink)"><button class="btn small" id="subBtn">Notify me</button></div>
+      <p id="subMsg" style="font-size:12px;color:var(--ember);text-align:center;margin-top:8px"></p>
+    </div>
+    <div class="center" style="margin-top:24px"><button class="btn ghost" id="next">See another →</button></div>
+    <p class="note">Come back tomorrow for a new one. Your constellation grows by one each day.</p>
+  </section>
+
+</div>
+
+<script>
+let LIB = [
+  {id:"lourdes",name:"Lourdes",loc:"a hotel, mid-shift",face:48,deepen:"Pick one person who does quiet, invisible work in your life. Do one small thing this week to let them know you see them.",
+   story:`<span class="nm">Lourdes</span> has cleaned room 412 for nine years — the same hallway, the cart that squeaks on the left wheel. Most mornings she's invisible; guests look past her like she's wallpaper. So she started leaving notes, folded on the pillow: <em>"Rest well. You worked hard to be here."</em> She never signs them. Last spring a woman tracked her down at the desk, crying — she'd checked in the night her marriage ended, certain no one was thinking of her. Lourdes just knows everyone who sleeps in 412 is carrying something, and a folded square of paper costs her nothing.`,
+   q:"Who cleans up after you that you've never really looked at?",
+   carry:"The people we render invisible are usually the ones paying the most attention."},
+  {id:"marisol",name:"Marisol",loc:"Phoenix, Arizona",face:5,deepen:null,
+   story:`<span class="nm">Marisol</span> has lived here since she was four — a nursing assistant raising a seven-year-old born in this country. She keeps a folder by the front door: paperwork, emergency contacts. The night her daughter asked, “If you have to leave, do I have to go too?” she couldn't find an answer that was neither a lie nor a nightmare. “I pay taxes. I work. I volunteer at her school. I don't know how to prove I belong more than that.”`,
+   q:"What have you had to prove about yourself that others were just assumed to deserve?",
+   carry:"Belonging shouldn't be a folder you keep by the door."},
+  {id:"darius",name:"Darius",loc:"West End, Cincinnati",face:12,deepen:"Is there someone you've quietly written off? Reach out this week — and do one small thing to reopen the story.",
+   story:`<span class="nm">Darius</span> has been out four years — nights at a warehouse, sober, rent paid, and he coaches his nephew's basketball team. When the boy asked him to come to career day, Darius laughed; he didn't think he had a “career day” kind of story. Then he realized the kid was proud of him. “I'm not asking people to forget what I did. I'm asking if I ever get to become more than what I did.”`,
+   q:"Who in your life are you still defining by their worst chapter?",
+   carry:"A person is a story still being written, not a record already closed."},
+  {id:"tariq",name:"Tariq",loc:"a quiet car, 11pm",face:60,deepen:"Next time someone is driving, serving, or delivering for you, ask them one real question. Do it together this week and compare what you learned.",
+   story:`The driver taking you across town has a soft voice and a quiet car. You don't ask his name. What you don't know: <span class="nm">Tariq</span> is fasting — it's Ramadan — and won't eat until 2am. He drives nights because days are for his daughters and early mornings are for finishing his dissertation: three chapters left. He'll be Dr. Hassan by spring. Tonight he's "the driver," and he notices almost no one asks him anything — and remembers the ones who do for weeks.`,
+   q:"When did you last ask a real question of someone you'd hired to be quiet?",
+   carry:"Everyone serving you is the main character of a story you've decided not to read."},
+  {id:"jamila",name:"Jamila",loc:"Minneapolis, Minnesota",face:47,deepen:null,
+   story:`<span class="nm">Jamila</span> is the first Black woman in senior leadership at her company — proud of it, and quietly carrying two jobs: performing at the top, and holding the emotional weight of every diversity conversation in the building. After a younger employee asked for time, she gave it, like always, then sat in her car and cried before driving home to her own kids. “People say I'm strong like it's a compliment. Sometimes it feels like a warning that nobody is coming to help.”`,
+   q:"Who around you is praised for being “strong” in a way that might be costing them?",
+   carry:"“Strong” can be a compliment — or the reason no one ever checks on someone."},
+  {id:"amara",name:"Amara",loc:"home, 5:40am",face:9,deepen:null,
+   story:`<span class="nm">Amara</span> is sixteen. Before school she gets her two little brothers dressed, makes three lunches, and lays out her mother's medication — her mom has MS, and some mornings her hands won't manage the buttons. Her teachers think she's tired because she's on her phone too late. When the counselor asked what she wants to be, she said “a nurse,” and the counselor wrote <em>lacks ambition.</em> Amara already does the job. She just doesn't get to call it one yet.`,
+   q:"Who around you might be carrying a whole life you can't see?",
+   carry:"Some people aren't behind. They're holding more than you'll ever be asked to."},
+  {id:"henry",name:"Henry",loc:"Cleveland, Ohio",face:68,deepen:null,
+   story:`<span class="nm">Henry</span> wants to stay in the house where he raised his children and cared for his wife until she died. His daughter wants him in assisted living. Some mornings he still sets out two coffee mugs before he remembers. “This house is the last place where I still feel married.”`,
+   q:"What ordinary place or object is someone you love using to stay close to a person they lost?",
+   carry:"Aging isn't only a care decision. It's grief, memory, and dignity."},
+  {id:"ron",name:"Ron",loc:"Fort Wayne, Indiana",face:14,deepen:"Think of someone you've stopped really listening to across a disagreement. Reach out this week — not to win, to hear them.",
+   story:`<span class="nm">Ron</span> voted differently than most of his coworkers, and after an argument one stopped speaking to him. He knows he has blind spots. He also knows he isn't the cruel cartoon people make him out to be. There's a community conversation on division next week; the flyer's on his fridge. “I don't mind being challenged. I just don't want to be hated before I finish a sentence.”`,
+   q:"Who have you reduced to a category before they finished a sentence?",
+   carry:"There's a person under the political label — and they can usually tell whether you see them."},
+  {id:"nadia",name:"Nadia",loc:"Dearborn, Michigan",face:24,deepen:null,
+   story:`<span class="nm">Nadia</span> wears a hijab and works the front desk at a clinic. Most patients are kind. One recently refused to be helped by her and complained to management. Her supervisor suggested she step away next time “just to keep things smooth.” “I know they think they're protecting the clinic. But who protects my dignity?”`,
+   q:"When has “keeping the peace” quietly asked the wrong person to disappear?",
+   carry:"Tolerance is cheap when someone else pays for it by becoming invisible."},
+  {id:"walter",name:"Walter",loc:"the same diner, every morning",face:51,deepen:null,
+   story:`<span class="nm">Walter</span> orders two coffees every morning. One black, one with two creams and a sugar. He drinks the black one; the other goes cold across the booth. Forty-one years he ordered two coffees with Ruth in that booth, before the cancer. He says it's the one part of the day that still feels like the old shape of his life. Dottie keeps the booth open for him, even on the rush. She's never said why. Neither has he.`,
+   q:"What small ritual is someone you know using to keep a person close?",
+   carry:"Grief isn't a problem to fix. Sometimes it's just love with nowhere to put itself."},
+  {id:"leah",name:"Leah",loc:"Nashville, Tennessee",face:19,deepen:null,
+   story:`<span class="nm">Leah</span> has chronic pain that doesn't show on her face. The specialist referral is five months out. Her workplace needs documentation before approving accommodations, so until then she's expected to perform like nothing has changed. “I look fine. That might be the hardest part.”`,
+   q:"Who have you assumed was fine because you couldn't see what they were carrying?",
+   carry:"“You look fine” is sometimes the loneliest thing a person can hear."},
+  {id:"june",name:"June",loc:"a memory-care unit",face:28,deepen:null,
+   story:`<span class="nm">June</span> taught third grade for thirty-four years. Now she's in memory care and most days doesn't know the year. To a stranger she can look like not much is left. But ask her about her students and something switches on — the boy who couldn't read until March and then <em>could</em>, like a light coming on, and how she cried in her car. She doesn't remember lunch, but she remembers that one of them needed glasses and nobody had noticed but her. The person is still in there. You just have to know which door to knock on.`,
+   q:"Who in your life have you started treating like they're already gone?",
+   carry:"A person is never only the version of them you're looking at right now."}
+];
+
+const $ = id => document.getElementById(id);
+const synth = window.speechSynthesis;
+let narr=null, idx=0, audioEl=null;
+function pickVoice(){ if(!synth)return; const vs=synth.getVoices(); narr=vs.find(v=>/en-US/.test(v.lang)&&/female|samantha|victoria|zira|ava/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||vs[0]; }
+if(synth){ pickVoice(); synth.onvoiceschanged=pickVoice; }
+
+function load(k,d){ try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;} }
+function save(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
+function enc(s){ try{return btoa(unescape(encodeURIComponent(s)));}catch(e){return "";} }
+function dec(s){ try{return decodeURIComponent(escape(atob(s)));}catch(e){return "";} }
+
+let seen = load("od_seen", []);
+let reflections = load("od_reflections", {});
+let myName = load("od_name", "");
+let subscribed = load("od_subscribed", false);
+
+// ---- anonymous analytics (random per-device id, no PII) ----
+const sid = (function(){ let s=load("od_sid",null); if(!s){ s=Math.random().toString(36).slice(2)+Date.now().toString(36); save("od_sid",s);} return s; })();
+function track(e){ try{ fetch("/.netlify/functions/events",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({sid,e}),keepalive:true}).catch(()=>{}); }catch(_){} }
+
+function dayOfYear(){ const n=new Date(); const s=new Date(n.getFullYear(),0,0); return Math.floor((n-s)/86400000); }
+function idById(id){ return LIB.findIndex(m=>m.id===id); }
+
+// ---- routing via link params ----
+const params = new URLSearchParams(location.search);
+const fromName = params.get("from") ? decodeURIComponent(params.get("from")) : "";
+const sharedId = params.get("s");
+const senderReflection = params.get("r") ? dec(params.get("r")) : "";
+const isReturn = params.get("c") === "1";   // friend's reply, coming back to the inviter
+let receiveMode=false, returnMode=false;
+
+function applyRouting(){
+  if(sharedId && idById(sharedId)>=0){
+    idx = idById(sharedId);
+    if(isReturn){
+      returnMode = true;
+      $("introKicker").textContent = "They answered";
+      $("introTitle").innerHTML = (fromName||"Your person") + "<br>answered the story you sent.";
+      $("introLead").textContent = "See where the two of you landed — and the one small thing you could do together.";
+      $("begin").textContent = "See where you both landed";
+    } else {
+      receiveMode = true;
+      $("introKicker").textContent = "Someone sent you this";
+      $("introTitle").innerHTML = (fromName||"A friend") + "<br>wanted you to see this.";
+      $("introLead").textContent = "Take three minutes with one true story. Afterward you'll answer the same question they did — and see where you both landed.";
+      $("begin").textContent = "Open it";
+    }
+  } else {
+    idx = dayOfYear() % LIB.length;
+  }
+}
+
+function show(sec){ ["intro","story","question","carry","deepen","compare","close"].forEach(s=>$(s).classList.add("hidden")); const el=$(sec); el.classList.remove("hidden"); el.classList.add("fade"); setTimeout(()=>el.classList.remove("fade"),500); }
+
+function loadMoment(){
+  if(returnMode){ renderCompare(); return; }
+  const m=LIB[idx];
+  $("storyLabel").textContent = receiveMode ? "A story, shared with you" : "Today's light · about 2 min";
+  $("face").src = "https://i.pravatar.cc/240?img="+((m.face%70)||1);
+  $("pname").textContent=m.name; $("ploc").textContent=m.loc;
+  $("storyText").innerHTML="“"+m.story+"”";
+  $("qText").textContent=m.q;
+  $("answer").value = reflections[m.id] || "";
+  $("carryText").textContent="“"+m.carry+"”";
+  $("inviteForm").classList.add("hidden"); $("inviteStart").classList.remove("hidden");
+  show("story");
+}
+
+// ---- voice: real (server) with browser fallback ----
+function setListen(on){ if(on){$("listenBtn").classList.add("on");$("listenLabel").textContent="Stop";} else {$("listenBtn").classList.remove("on");$("listenLabel").textContent="Listen";} }
+function stopAll(){ if(audioEl){try{audioEl.pause();}catch(e){} audioEl=null;} if(synth)synth.cancel(); setListen(false); }
+async function speakStory(){
+  const m=LIB[idx];
+  if(audioEl || (synth&&synth.speaking)){ stopAll(); return; }
+  const plain=(m.name+". "+m.story).replace(/<[^>]+>/g,'');
+  setListen(true);
+  try{
+    const r=await fetch("/.netlify/functions/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:plain,voice:"shimmer"})});
+    if(!r.ok) throw new Error("no tts");
+    const blob=await r.blob(); audioEl=new Audio(URL.createObjectURL(blob));
+    audioEl.onended=()=>{audioEl=null;setListen(false);};
+    await audioEl.play(); return;
+  }catch(e){ audioEl=null; }
+  if(synth){ const u=new SpeechSynthesisUtterance(plain); if(narr)u.voice=narr; u.rate=.92; u.onend=()=>setListen(false); synth.speak(u); }
+  else setListen(false);
+}
+
+function saveReflection(){ const m=LIB[idx]; const v=$("answer").value.trim(); if(v){ reflections[m.id]=v; save("od_reflections",reflections); track("reflect"); } }
+
+function afterCarry(){
+  // friend (receive mode) goes to Compare; everyone else closes / deepens
+  if(receiveMode){ renderCompare(); return; }
+  const m=LIB[idx];
+  if(!seen.includes(m.id)){ seen.push(m.id); save("od_seen",seen); }
+  if(m.deepen){ $("deepText").textContent=m.deepen; show("deepen"); }
+  else renderClose();
+}
+
+function renderCompare(){
+  track("compare");
+  const m=LIB[idx];
+  if(!seen.includes(m.id)){ seen.push(m.id); save("od_seen",seen); }
+  const mine = reflections[m.id] || "";
+  // theirs = the reflection carried in the link (inviter's if receiveMode, friend's if returnMode)
+  const theirs = senderReflection;
+  const theirsName = fromName || "Them";
+  $("cmpMineWho").textContent = "You";
+  $("cmpMineTxt").textContent = mine ? "“"+mine+"”" : "(You didn't write a reflection — that's okay.)";
+  $("cmpTheirsWho").textContent = theirsName;
+  $("cmpTheirsTxt").textContent = theirs ? "“"+theirs+"”" : "("+theirsName+" didn't write one.)";
+  $("cmpActionTxt").textContent = m.deepen || "Find ten minutes together this week and talk about who in your own lives this story brought to mind.";
+  if(mine && theirs){ fetchReveal(mine, theirs); }
+  if(receiveMode){
+    // friend can send their reaction back to the inviter
+    $("replyName").value = myName || "";
+    buildReplyLink();
+    $("cmpReplyArea").classList.remove("hidden");
+  } else {
+    $("cmpReplyArea").classList.add("hidden");
+  }
+  show("compare");
+}
+
+async function fetchReveal(mine, theirs){
+  const m=LIB[idx]; const el=$("cmpFraming");
+  el.textContent="Reading the two of you…"; el.classList.remove("revealed");
+  try{
+    const r=await fetch("/.netlify/functions/compare",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({person:m.name,question:m.q,reader:myName||"You",other:fromName||"Your person",readerReflection:mine,otherReflection:theirs})});
+    if(!r.ok) throw new Error("no compare");
+    const d=await r.json();
+    if(d && d.reveal){ el.textContent=d.reveal; el.classList.add("revealed"); } else throw new Error("empty");
+  }catch(e){
+    el.textContent="Two people stood in the same story. Notice where you saw it the same — and where you didn't.";
+    el.classList.remove("revealed");
+  }
+}
+
+function buildReplyLink(){
+  const m=LIB[idx];
+  const mine = reflections[m.id] || "";
+  const rn = $("replyName").value.trim();
+  if(rn){ myName=rn; save("od_name",myName); }
+  const base = location.origin + location.pathname;
+  const link = base + "?s="+m.id + (rn?"&from="+encodeURIComponent(rn):"") + "&r="+enc(mine) + "&c=1";
+  $("replyLink").value = link; return link;
+}
+
+function renderClose(){
+  track("complete");
+  const g=$("gallery"); g.innerHTML="";
+  seen.forEach(()=>{ const d=document.createElement("div"); d.className="glight"; g.appendChild(d); });
+  const n=seen.length;
+  $("gcount").textContent = n===1 ? "One life you've stood inside." : n+" lives you've stood inside.";
+  $("closeTitle").textContent = receiveMode ? "Now you've stood there too." : "Carry it with you.";
+  $("subWrap").classList.toggle("hidden", subscribed);
+  show("close");
+}
+
+function buildInviteLink(){
+  const m=LIB[idx];
+  const base = location.origin + location.pathname;
+  const mine = reflections[m.id] || "";
+  const url = base + "?s="+m.id + (myName?"&from="+encodeURIComponent(myName):"") + (mine?"&r="+enc(mine):"");
+  $("inviteLink").value = url; return url;
+}
+
+// ---- wiring ----
+$("begin").onclick = loadMoment;
+$("listenBtn").onclick = speakStory;
+$("toQ").onclick = ()=>{ stopAll(); show("question"); };
+$("toCarry").onclick = ()=>{ saveReflection(); show("carry"); };
+$("skipQ").onclick = ()=> show("carry");
+$("closeBtn").onclick = afterCarry;
+$("laterBtn").onclick = renderClose;
+$("inviteBtn").onclick = ()=>{ track("invite"); $("myName").value=myName; $("inviteStart").classList.add("hidden"); $("inviteForm").classList.remove("hidden"); buildInviteLink(); };
+$("myName").oninput = ()=>{ myName=$("myName").value.trim(); save("od_name",myName); buildInviteLink(); };
+function shareOrCopy(url,btn){ if(navigator.share){ navigator.share({title:"One Degree",text:"A story I wanted you to see.",url}); } else if(navigator.clipboard){ navigator.clipboard.writeText(url); const t=btn.textContent; btn.textContent="Copied"; setTimeout(()=>btn.textContent=t,1500);} }
+$("copyLink").onclick = (e)=> shareOrCopy(buildInviteLink(), e.target);
+$("replyName").oninput = buildReplyLink;
+$("copyReply").onclick = (e)=> shareOrCopy(buildReplyLink(), e.target);
+$("inviteDone").onclick = renderClose;
+$("cmpDone").onclick = renderClose;
+$("subBtn").onclick = async ()=>{
+  const e=$("subEmail").value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){ $("subMsg").textContent="Enter a valid email."; return; }
+  $("subBtn").disabled=true; $("subMsg").textContent="";
+  try{
+    const r=await fetch("/.netlify/functions/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e})});
+    if(r.ok){ subscribed=true; save("od_subscribed",true); track("subscribe"); $("subWrap").innerHTML="<p style='font-size:13px;color:var(--slate);text-align:center'>You're on the list. See you tomorrow morning.</p>"; }
+    else { $("subMsg").textContent="Hmm — try again in a moment."; $("subBtn").disabled=false; }
+  }catch(e2){ $("subMsg").textContent="Network error — try again."; $("subBtn").disabled=false; }
+};
+$("next").onclick = ()=>{ receiveMode=false; returnMode=false; idx=(idx+1)%LIB.length; let guard=0; while(seen.includes(LIB[idx].id)&&seen.length<LIB.length&&guard<LIB.length){ idx=(idx+1)%LIB.length; guard++; } loadMoment(); };
+
+// ---- load the full library (stories.json) + any admin-added stories; never breaks if it fails ----
+async function loadStories(){
+  try{ const r = await fetch("stories.json"); if(r.ok){ const base = await r.json(); if(Array.isArray(base) && base.length) LIB = base.slice(); } }catch(e){}
+  try{
+    const r = await fetch("/.netlify/functions/content");
+    if(r.ok){ const extra = await r.json(); if(Array.isArray(extra)) extra.forEach(s=>{ if(s && s.id && s.story && s.q && s.carry && !LIB.some(x=>x.id===s.id)) LIB.push(s); }); }
+  }catch(e){}
+}
+(async function init(){ await loadStories(); applyRouting(); track("open"); if(receiveMode) track("invite_opened"); })();
+</script>
+</body>
+</html>
